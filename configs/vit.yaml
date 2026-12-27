@@ -1,0 +1,6 @@
+architecture:
+  small:
+    image_size  : 96
+    d_model     : 384
+    patch_size  : 8
+    num_channels: 3
