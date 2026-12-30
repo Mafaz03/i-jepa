@@ -24,12 +24,6 @@ class Target_Encoder(torch.nn.Module):
         self.requires_grad_(False)
         self.eval()
 
-    def update_target_encoder(self, context_encoder: torch.nn.Module, alpha: float = 0.96):
-        assert context_encoder, "weights not valid"
-        assert context_encoder.__class__.__name__.lower() == "context_encoder", f"Weights must be from a context encoder, got from {context_weights.__class__.__name__}"
-        assert 0.0 <= alpha <= 1.0
-
-        
 
     @torch.no_grad()
     def update_target_encoder(self, context_encoder, alpha: float = 0.996):

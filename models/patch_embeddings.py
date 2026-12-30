@@ -72,11 +72,12 @@ class Sinusoidal_embedding(torch.nn.Module):
         self.width   = width
         self.d_model = d_model
 
-        self.register_buffer("pe", torch.zeros(self.d_model, self.height, self.width, requires_grad=False))
+        pe = torch.zeros(d_model, height, width)
+        pe = positional_encoding_2d(pe = pe, height = height, width = width, d_model = d_model)
+        self.register_buffer("pe", pe)
 
     def forward(self, x):
-        embedding = self.pe.permute(1, 2, 0).reshape(-1, self.d_model)
-        return x + embedding.unsqueeze(0)   
+        return x + self.pe.unsqueeze(0)
 
 
 if __name__ == "__main__":
