@@ -26,7 +26,7 @@ class MLP(torch.nn.Module):
         return self.mlp(x)
 
 class Encoder(torch.nn.Module):
-    def __init__(self, d_model: int, num_heads: int, mlp_layers: int, dropout: int = 0, expansion: int = 4):
+    def __init__(self, d_model: int, num_heads: int, mlp_layers: int, dropout: float = 0, expansion: int = 4):
         super().__init__()
 
         self.d_model = d_model
